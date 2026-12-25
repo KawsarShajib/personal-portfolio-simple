@@ -1,0 +1,84 @@
+Assignment: AI-Powered Personal Portfolio Website Development
+
+1. Project Overview
+
+Build a professional personal portfolio website using AI coding assistants. The website will represent you as a developer, designer, student, or professional.
+
+Use AI tools to generate website structure, write content, design sections, and improve the overall user experience.
+
+2. Required Features\
+
+F01: Project Structure Generation
+Generate a clean project structure using AI prompts.
+Organize HTML, CSS, JavaScript and asset files.
+Maintain reusable and organized code.
+
+F02: Hero Section
+Display your name and professional title.
+Add a professional profile picture.
+Write a short introduction using an AI Bio Writer.
+Add CTA buttons (Hire Me / View Projects).
+
+F03: About Me Section
+Write your personal introduction.
+Include your educational background.
+Highlight your interests and career goals.
+
+F04: Skills Section
+Display your technical skills.
+Organize skills by categories.
+Use progress bars, cards, or other visual elements.
+
+F05: Education & Experience Section
+Display your academic qualifications.
+Include work experience or internships.
+Show relevant training and certifications.
+
+F06: Projects Showcase
+Display at least 3 personal or academic projects.
+Include project descriptions.
+Add technology stacks.
+Provide GitHub and live project links where available.
+
+F07: Contact Section
+Display your email address.
+Add social media links.
+Include a contact form.
+Add a LinkedIn and GitHub profile link.
+
+F08: Theme & Design Customization
+Implement a professional color scheme.
+Use consistent typography.
+Add smooth scrolling and hover effects.
+Maintain a clean and modern design.
+
+F09: Responsive Design
+Ensure mobile responsiveness.
+Support tablet and desktop screens.
+Test the website on different screen sizes.
+
+F10: Final Review & Deployment
+Review AI-generated code.
+Fix HTML, CSS and JavaScript errors.
+Test all navigation links and buttons.
+Deploy the website using GitHub Pages, Netlify, or Vercel.
+
+
+3. Bonus Features (Optional)
+
+Dark/Light Mode
+Download CV Button
+Animated Skills Section
+Project Filtering
+AI-Powered Bio Generation
+Custom Cursor Animation
+Scroll Animations
+
+4. Submission Requirements
+
+Students must submit:
+1. GitHub Repository Link
+2. Live Website Link
+3. Screenshots of the Website
+
+ 
