@@ -35,7 +35,7 @@ Keep all of these working when changing anything.
 | F02 | Hero: name, title, photo, AI-written intro, CTA buttons | `#home` |
 | F03 | About: introduction, background, interests, goals | `#about` |
 | F04 | Skills by category with progress bars | `#skills` |
-| F05 | Education, experience, internships, certifications | `#journey` |
+| F05 | Education, experience, internships, certifications | `#education` |
 | F06 | At least 3 projects with description, stack, GitHub and live links | `#projects` |
 | F07 | Email, LinkedIn, GitHub, Facebook, Twitter, Instagram, contact form | `#contact` |
 | F08 | Color scheme, typography, smooth scroll, hover effects | `css/style.css` |
