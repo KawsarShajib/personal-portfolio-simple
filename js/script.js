@@ -256,7 +256,8 @@ if (contactForm) {
   const submitBtn = contactForm.querySelector('button[type="submit"]');
   const defaultBtnText = submitBtn ? submitBtn.textContent : 'Send message';
   const contactEmail = 'kawsar117@gmail.com';
-  const endpoint = 'https://formsubmit.co/ajax/c3ad4e12933a27760ba00a7d09efe892';
+  const endpoint = `https://formsubmit.co/ajax/${contactEmail}`;
+  // const endpoint = 'https://formsubmit.co/ajax/c3ad4e12933a27760ba00a7d09efe892';
 
   const setStatus = (text, state = '') => {
     if (!statusEl) return;
