@@ -327,7 +327,7 @@
             <p>
               Mail to :
               <a href="mailto:kawsar117@gmail.com">kawsar117@gmail.com</a>
-              <br>contact at: +8801716192030</br>
+              <br>Contact at: +8801716192030</br>
             </p>
             <!-- Update placeholder home page URLs with your profile usernames -->
             <p class="social-heading">Find me on</p>
@@ -426,16 +426,44 @@
               </a>
             </div>
           </div>
-          <form id="form">
-            <label>Your name<input name="name" required /></label>
+          <form
+            id="form"
+            action="https://formsubmit.co/kawsar117@gmail.com"
+            method="POST"
+          >
+            <input
+              type="hidden"
+              name="_subject"
+              value="New message from your portfolio website"
+            />
+            <input type="hidden" name="_template" value="table" />
+            <input
+              type="text"
+              name="_honey"
+              class="hp-field"
+              tabindex="-1"
+              autocomplete="off"
+              aria-hidden="true"
+            />
             <label
-              >Your email<input name="email" type="email" required
+              >Your name<input
+                name="name"
+                type="text"
+                autocomplete="name"
+                required
+            /></label>
+            <label
+              >Your email<input
+                name="email"
+                type="email"
+                autocomplete="email"
+                required
             /></label>
             <label
               >Message<textarea name="message" rows="5" required></textarea>
             </label>
-            <button class="btn">Open email draft</button>
-            <p id="status" role="status"></p>
+            <button class="btn" type="submit">Send message</button>
+            <p id="status" role="status" aria-live="polite"></p>
           </form>
         </div>
       </section>

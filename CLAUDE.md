@@ -53,7 +53,7 @@ Keep all of these working when changing anything.
 
 **Download CV.** The hero `#download-cv` button links directly to `assets/Kawsar_Ahmed_CV.pdf` with the `download` attribute so browsers download the PDF with no server or external library. Replace that PDF file to update the CV. `script.js` adds brief non-blocking button feedback on click.
 
-**Contact form.** Submitting builds a `mailto:` link. Nothing is sent by the site itself, so never show a "Message sent" confirmation. If a form service is added later, handle both success and failure.
+**Contact form.** Submits asynchronously via FormSubmit.co (`https://formsubmit.co/ajax/kawsar117@gmail.com`) with a hidden `_honey` honeypot field, button loading state, and `aria-live` status updates handling success, activation-pending, `file://` origin, and network/server errors. Includes `action="https://formsubmit.co/kawsar117@gmail.com"` and `method="POST"` as a progressive-enhancement fallback. On the first live submission, FormSubmit sends a one-time activation email to `kawsar117@gmail.com`.
 
 **Profile photo.** `assets/profile.jpg` sits over the `KA` initials. If the file is missing, the `onerror` handler removes the image and the initials show.
 

@@ -240,43 +240,6 @@ Cross-referenced against `Assignment.txt` and `CLAUDE.md`:
 
 ---
 
-## Technical Architecture & Design System
-
-### Color Tokens (`css/style.css`)
-
-| Variable   | Light Mode | Dark Mode | Usage                                             |
-| :--------- | :--------: | :-------: | :------------------------------------------------ |
-| `--bg`     | `#f5f8fc`  | `#0f1a30` | Page background & sticky header                   |
-| `--card`   |   `#fff`   | `#172541` | Cards, inputs, filter pills, toggle button        |
-| `--ink`    | `#14213d`  | `#eaf0fb` | Primary text                                      |
-| `--muted`  | `#4d5b76`  | `#b3c0da` | Secondary text, labels, stack tags, footer        |
-| `--accent` | `#1f4fd8`  | `#8fb0ff` | Links, buttons, progress bars, active filters     |
-| `--on`     |   `#fff`   | `#0f1a30` | Text rendered on `--accent` surfaces              |
-| `--mark`   | `#ffc83d`  | `#ffc83d` | Highlights, focus rings, timeline bar, photo glow |
-| `--edge`   | `#d5deed`  | `#2c3c60` | Borders, dividers, progress bar tracks            |
-
-### Typography & Responsive Breakpoints
-
-- **Headings & Logo:** `Bricolage Grotesque` (weights `500`, `800`) with `system-ui, sans-serif` fallback.
-- **Body Copy:** `Source Sans 3` (weights `400`, `600`) with `system-ui, sans-serif` fallback.
-- **Breakpoints:**
-  - `> 900px` — Desktop (2-column hero & grids; 3-column skills/projects; `1fr 2.2fr 1fr` education/experience/certifications)
-  - `≤ 900px` — Tablet (2-column grids; Experience spans full width across the row)
-  - `≤ 700px` — Mobile (single-column stack; collapsible `#menu` drawer navigation)
-- **Motion Sensitivity:** `@media (prefers-reduced-motion: reduce)` disables smooth scroll, transitions, and animations while displaying final skill bar values immediately.
-
-### JavaScript Modules (`js/script.js`)
-
-1. **Theme Toggle:** Syncs button label/ARIA text with `data-theme`, persists choice in `localStorage`, and reacts to OS theme changes when no manual override is saved.
-2. **Mobile Navigation:** Toggles `.open` on `#nav`, updates `aria-expanded`, and auto-closes when any nav link is clicked.
-3. **Skill Bar Enhancement:** Converts each `<label data-level="N">` into a label row + animated percentage readout + `role="progressbar"` fill triggered once by `IntersectionObserver`.
-4. **Project Filter Toolbar:** Parses `data-tags` or `.stack` text from every `article.card`, sorts tags by frequency then alphabetically, injects pill buttons, animates matching cards on switch, and updates an `aria-live="polite"` status count.
-5. **CV Download Feedback:** Temporarily switches `#download-cv` into `.is-downloading` state for `2.2s` without interrupting the browser's native PDF download.
-6. **Contact Form Handler:** Encodes form inputs into a `mailto:` URI to open the visitor's email client safely with no server.
-7. **Footer Year:** Populates `#year` automatically with the current year.
-
----
-
 ## Folder Structure
 
 ```text
@@ -341,10 +304,7 @@ Suggested final polish items identified from reviewing the repository:
 
 - [ ] Add live demo URLs for the 3 featured projects (replace `#` in `index.html`) once each app is hosted.
 - [ ] Update the **Twitter / X** social link in `#contact` and the footer (currently `https://twitter.com` placeholder) with the real profile URL.
-- [ ] Consider switching the hardcoded `.role` color (`#1f4fd8`) in `css/style.css` to `var(--accent)` so it retains strong contrast in dark mode.
-- [ ] Fix minor typos in `index.html` (`Key Responsibilites`, `Healths`, and the extra `</br>` closing tag after the phone number).
 - [ ] Keep `assets/Kawsar_Ahmed_CV.pdf` updated whenever experience, skills, or projects change.
-- [ ] Optionally implement a custom cursor animation if you want to check off the final bonus item listed in `README.md` (or remove it from `README.md`).
 
 ---
 

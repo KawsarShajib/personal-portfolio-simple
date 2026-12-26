@@ -249,15 +249,114 @@ if (downloadCvBtn) {
   });
 }
 
-// Contact form: opens the visitor's email app (no server needed)
-document.getElementById('form').addEventListener('submit', e => {
-  e.preventDefault();
-  const data = new FormData(e.target);
-  const subject = encodeURIComponent(`Portfolio message from ${data.get('name')}`);
-  const body = encodeURIComponent(`${data.get('message')}\n\nReply to: ${data.get('email')}`);
-  location.href = `mailto:kawsar117@gmail.com?subject=${subject}&body=${body}`;
-  document.getElementById('status').textContent =
-    'Press send in your email app. If nothing opened, write to kawsar117@gmail.com.';
-});
+// Contact form: sends message directly via FormSubmit.co AJAX endpoint
+const contactForm = document.getElementById('form');
+if (contactForm) {
+  const statusEl = document.getElementById('status');
+  const submitBtn = contactForm.querySelector('button[type="submit"]');
+  const defaultBtnText = submitBtn ? submitBtn.textContent : 'Send message';
+  const contactEmail = 'kawsar117@gmail.com';
+  const endpoint = `https://formsubmit.co/ajax/${contactEmail}`;
+
+  const setStatus = (text, state = '') => {
+    if (!statusEl) return;
+    statusEl.className = state ? `is-${state}` : '';
+    statusEl.textContent = text;
+  };
+
+  contactForm.addEventListener('submit', async e => {
+    e.preventDefault();
+    const data = new FormData(contactForm);
+
+    // Silently ignore submissions caught by the hidden honeypot field
+    if (String(data.get('_honey') || '').trim() !== '') {
+      return;
+    }
+
+    const name = String(data.get('name') || '').trim();
+    const email = String(data.get('email') || '').trim();
+    const message = String(data.get('message') || '').trim();
+
+    if (!name || !email || !message) {
+      setStatus('Please fill in your name, email, and message.', 'error');
+      return;
+    }
+
+    if (window.location.protocol === 'file:') {
+      setStatus(
+        `Sending requires running on a web server (like Netlify or localhost). You can email ${contactEmail} directly.`,
+        'error'
+      );
+      return;
+    }
+
+    if (submitBtn) {
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Sending...';
+    }
+    setStatus('Sending your message...');
+
+    try {
+      const response = await fetch(endpoint, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json'
+        },
+        body: JSON.stringify({
+          name,
+          email,
+          message,
+          _replyto: email,
+          _subject: String(
+            data.get('_subject') || `Portfolio message from ${name}`
+          ),
+          _template: String(data.get('_template') || 'table'),
+          _honey: ''
+        })
+      });
+
+      let result = {};
+      try {
+        result = await response.json();
+      } catch (parseErr) {}
+
+      const succeeded =
+        response.ok && (result.success === true || result.success === 'true');
+
+      if (succeeded) {
+        contactForm.reset();
+        setStatus(
+          'Message sent! Thank you for reaching out — I will reply soon.',
+          'success'
+        );
+      } else {
+        const msg = typeof result.message === 'string' ? result.message : '';
+        if (msg.toLowerCase().includes('activat')) {
+          setStatus(
+            `Form activation pending. Check ${contactEmail} for the FormSubmit activation email, or write to ${contactEmail} directly.`,
+            'error'
+          );
+        } else {
+          setStatus(
+            msg ||
+              `Could not send your message right now. Please email ${contactEmail} directly.`,
+            'error'
+          );
+        }
+      }
+    } catch (err) {
+      setStatus(
+        `Network error — could not send your message. Please try again or email ${contactEmail} directly.`,
+        'error'
+      );
+    } finally {
+      if (submitBtn) {
+        submitBtn.disabled = false;
+        submitBtn.textContent = defaultBtnText;
+      }
+    }
+  });
+}
 
 document.getElementById('year').textContent = new Date().getFullYear();
