@@ -249,16 +249,14 @@ if (downloadCvBtn) {
   });
 }
 
-// Contact form: sends message directly via FormSubmit.co AJAX endpoint
+// Contact form: sends message directly via Web3Forms API
 const contactForm = document.getElementById('form');
 if (contactForm) {
   const statusEl = document.getElementById('status');
   const submitBtn = contactForm.querySelector('button[type="submit"]');
   const defaultBtnText = submitBtn ? submitBtn.textContent : 'Send message';
   const contactEmail = 'kawsar117@gmail.com';
-  const endpoint = `https://formsubmit.co/ajax/${contactEmail}`;
-  // Alternative hashed alias for the same inbox:
-  // const endpoint = 'https://formsubmit.co/ajax/c3ad4e12933a27760ba00a7d09efe892';
+  const endpoint = 'https://api.web3forms.com/submit';
 
   const setStatus = (text, state = '', mailtoHref = '') => {
     if (!statusEl) return;
@@ -283,14 +281,25 @@ if (contactForm) {
     e.preventDefault();
     const data = new FormData(contactForm);
 
+    const accessKey = String(data.get('access_key') || '').trim();
     const name = String(data.get('name') || '').trim();
     const email = String(data.get('email') || '').trim();
     const message = String(data.get('message') || '').trim();
-    const honey = String(data.get('_honey') || '').trim();
+    const botcheckInput = contactForm.querySelector('input[name="botcheck"]');
+    const botcheck = Boolean(botcheckInput && botcheckInput.checked);
     const mailtoHref = buildMailtoHref(name, email, message);
 
     if (!name || !email || !message) {
       setStatus('Please fill in your name, email, and message.', 'error');
+      return;
+    }
+
+    if (!accessKey || accessKey === 'YOUR_WEB3FORMS_ACCESS_KEY') {
+      setStatus(
+        'Contact form is not configured yet (missing Web3Forms access key).',
+        'error',
+        mailtoHref
+      );
       return;
     }
 
@@ -309,16 +318,10 @@ if (contactForm) {
     }
     setStatus('Sending your message...');
 
-    const slowTimer = setTimeout(() => {
-      setStatus(
-        'Still sending — FormSubmit can take up to 60 seconds. Please keep this page open.'
-      );
-    }, 6000);
-
     const controller = typeof AbortController === 'function' ? new AbortController() : null;
     const timeoutTimer = setTimeout(() => {
       if (controller) controller.abort();
-    }, 70000);
+    }, 15000);
 
     try {
       const response = await fetch(endpoint, {
@@ -329,17 +332,18 @@ if (contactForm) {
         },
         signal: controller ? controller.signal : undefined,
         body: JSON.stringify({
+          access_key: accessKey,
           name,
           email,
+          replyto: email,
           message,
-          _replyto: email,
-          _subject: String(
-            data.get('_subject') || `Portfolio message from ${name}`
+          subject: String(
+            data.get('subject') || `Portfolio message from ${name}`
           ),
-          _template: String(data.get('_template') || 'table'),
-          _captcha: 'false',
-          _url: window.location.href,
-          _honey: honey
+          from_name: String(
+            data.get('from_name') || 'Kawsar Ahmed Portfolio'
+          ),
+          botcheck
         })
       });
 
@@ -348,10 +352,7 @@ if (contactForm) {
         result = await response.json();
       } catch (parseErr) {}
 
-      const succeeded =
-        response.ok && (result.success === true || result.success === 'true');
-
-      if (succeeded) {
+      if (response.ok && result.success === true) {
         contactForm.reset();
         setStatus(
           'Message sent! Thank you for reaching out — I will reply soon.',
@@ -359,22 +360,14 @@ if (contactForm) {
         );
       } else {
         const msg = typeof result.message === 'string' ? result.message : '';
-        if (msg.toLowerCase().includes('activat')) {
-          setStatus(
-            `Form activation pending. Check ${contactEmail} for the FormSubmit activation email.`,
-            'error',
-            mailtoHref
-          );
-        } else {
-          const detail = msg || (!response.ok ? `Server error (HTTP ${response.status}).` : '');
-          setStatus(
-            detail
-              ? `${detail} Could not send right now.`
-              : 'Could not send your message right now.',
-            'error',
-            mailtoHref
-          );
-        }
+        const detail = msg || (!response.ok ? `Server error (HTTP ${response.status}).` : '');
+        setStatus(
+          detail
+            ? `${detail} Could not send right now.`
+            : 'Could not send your message right now.',
+          'error',
+          mailtoHref
+        );
       }
     } catch (err) {
       const isTimeout = err && err.name === 'AbortError';
@@ -386,7 +379,6 @@ if (contactForm) {
         mailtoHref
       );
     } finally {
-      clearTimeout(slowTimer);
       clearTimeout(timeoutTimer);
       if (submitBtn) {
         submitBtn.disabled = false;

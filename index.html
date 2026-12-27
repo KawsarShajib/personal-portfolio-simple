@@ -428,16 +428,24 @@
           </div>
           <form
             id="form"
-            action="https://formsubmit.co/kawsar117@gmail.com"
+            action="https://api.web3forms.com/submit"
             method="POST"
           >
             <input
               type="hidden"
-              name="_subject"
+              name="access_key"
+              value="845c9659-099f-40b2-865d-7514545b3de2"
+            />
+            <input
+              type="hidden"
+              name="subject"
               value="New message from your portfolio website"
             />
-            <input type="hidden" name="_template" value="table" />
-            <input type="hidden" name="_captcha" value="false" />
+            <input
+              type="hidden"
+              name="from_name"
+              value="Kawsar Ahmed Portfolio"
+            />
             <label
               >Your name<input
                 name="name"
@@ -456,15 +464,12 @@
               >Message<textarea name="message" rows="5" required></textarea>
             </label>
             <input
-              type="text"
-              name="_honey"
+              type="checkbox"
+              name="botcheck"
               class="hp-field"
               style="display: none"
               tabindex="-1"
               autocomplete="off"
-              data-lpignore="true"
-              data-1p-ignore="true"
-              data-bwignore="true"
               aria-hidden="true"
             />
             <button class="btn" type="submit">Send message</button>

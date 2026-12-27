@@ -53,7 +53,7 @@ Keep all of these working when changing anything.
 
 **Download CV.** The hero `#download-cv` button links directly to `assets/Kawsar_Ahmed_CV.pdf` with the `download` attribute so browsers download the PDF with no server or external library. Replace that PDF file to update the CV. `script.js` adds brief non-blocking button feedback on click.
 
-**Contact form.** Submits asynchronously via FormSubmit.co (`https://formsubmit.co/ajax/kawsar117@gmail.com`) with a hidden `_honey` honeypot field, button loading state, and `aria-live` status updates handling success, activation-pending, `file://` origin, and network/server errors. Includes `action="https://formsubmit.co/kawsar117@gmail.com"` and `method="POST"` as a progressive-enhancement fallback. On the first live submission, FormSubmit sends a one-time activation email to `kawsar117@gmail.com`.
+**Contact form.** Submits asynchronously via Web3Forms (`https://api.web3forms.com/submit`) using the public `access_key` stored in the form's hidden input in `index.html`, with a hidden `botcheck` checkbox honeypot, 15s request timeout, button loading state, and `aria-live` status updates (plus a clickable pre-filled `mailto:` fallback link on errors, timeout, unconfigured key, or `file://` origin). Includes `action="https://api.web3forms.com/submit"` and `method="POST"` as a progressive-enhancement fallback.
 
 **Profile photo.** `assets/profile.jpg` sits over the `KA` initials. If the file is missing, the `onerror` handler removes the image and the initials show.
 
