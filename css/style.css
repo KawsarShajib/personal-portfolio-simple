@@ -592,16 +592,16 @@ textarea {
   border-radius: 6px;
 }
 .hp-field {
-  position: absolute;
-  left: -9999px;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
+  display: none !important;
 }
 #status {
   margin-top: 0.85rem;
   font-weight: 600;
   color: var(--muted);
+}
+#status a {
+  color: inherit;
+  text-decoration: underline;
 }
 #status.is-success {
   color: var(--ok);

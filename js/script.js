@@ -257,26 +257,37 @@ if (contactForm) {
   const defaultBtnText = submitBtn ? submitBtn.textContent : 'Send message';
   const contactEmail = 'kawsar117@gmail.com';
   const endpoint = `https://formsubmit.co/ajax/${contactEmail}`;
+  // Alternative hashed alias for the same inbox:
   // const endpoint = 'https://formsubmit.co/ajax/c3ad4e12933a27760ba00a7d09efe892';
 
-  const setStatus = (text, state = '') => {
+  const setStatus = (text, state = '', mailtoHref = '') => {
     if (!statusEl) return;
     statusEl.className = state ? `is-${state}` : '';
     statusEl.textContent = text;
+    if (mailtoHref) {
+      statusEl.append(' ');
+      const link = document.createElement('a');
+      link.href = mailtoHref;
+      link.textContent = `Open email draft to ${contactEmail}`;
+      statusEl.append(link);
+    }
+  };
+
+  const buildMailtoHref = (name, email, message) => {
+    const subject = encodeURIComponent(`Portfolio message from ${name || 'visitor'}`);
+    const body = encodeURIComponent(`${message}\n\nReply to: ${email}`);
+    return `mailto:${contactEmail}?subject=${subject}&body=${body}`;
   };
 
   contactForm.addEventListener('submit', async e => {
     e.preventDefault();
     const data = new FormData(contactForm);
 
-    // Silently ignore submissions caught by the hidden honeypot field
-    if (String(data.get('_honey') || '').trim() !== '') {
-      return;
-    }
-
     const name = String(data.get('name') || '').trim();
     const email = String(data.get('email') || '').trim();
     const message = String(data.get('message') || '').trim();
+    const honey = String(data.get('_honey') || '').trim();
+    const mailtoHref = buildMailtoHref(name, email, message);
 
     if (!name || !email || !message) {
       setStatus('Please fill in your name, email, and message.', 'error');
@@ -285,8 +296,9 @@ if (contactForm) {
 
     if (window.location.protocol === 'file:') {
       setStatus(
-        `Sending requires running on a web server (like Netlify or localhost). You can email ${contactEmail} directly.`,
-        'error'
+        'Direct sending requires running on a web server (Netlify or localhost).',
+        'error',
+        mailtoHref
       );
       return;
     }
@@ -297,6 +309,17 @@ if (contactForm) {
     }
     setStatus('Sending your message...');
 
+    const slowTimer = setTimeout(() => {
+      setStatus(
+        'Still sending — FormSubmit can take up to 60 seconds. Please keep this page open.'
+      );
+    }, 6000);
+
+    const controller = typeof AbortController === 'function' ? new AbortController() : null;
+    const timeoutTimer = setTimeout(() => {
+      if (controller) controller.abort();
+    }, 70000);
+
     try {
       const response = await fetch(endpoint, {
         method: 'POST',
@@ -304,6 +327,7 @@ if (contactForm) {
           'Content-Type': 'application/json',
           Accept: 'application/json'
         },
+        signal: controller ? controller.signal : undefined,
         body: JSON.stringify({
           name,
           email,
@@ -313,7 +337,9 @@ if (contactForm) {
             data.get('_subject') || `Portfolio message from ${name}`
           ),
           _template: String(data.get('_template') || 'table'),
-          _honey: ''
+          _captcha: 'false',
+          _url: window.location.href,
+          _honey: honey
         })
       });
 
@@ -335,23 +361,33 @@ if (contactForm) {
         const msg = typeof result.message === 'string' ? result.message : '';
         if (msg.toLowerCase().includes('activat')) {
           setStatus(
-            `Form activation pending. Check ${contactEmail} for the FormSubmit activation email, or write to ${contactEmail} directly.`,
-            'error'
+            `Form activation pending. Check ${contactEmail} for the FormSubmit activation email.`,
+            'error',
+            mailtoHref
           );
         } else {
+          const detail = msg || (!response.ok ? `Server error (HTTP ${response.status}).` : '');
           setStatus(
-            msg ||
-              `Could not send your message right now. Please email ${contactEmail} directly.`,
-            'error'
+            detail
+              ? `${detail} Could not send right now.`
+              : 'Could not send your message right now.',
+            'error',
+            mailtoHref
           );
         }
       }
     } catch (err) {
+      const isTimeout = err && err.name === 'AbortError';
       setStatus(
-        `Network error — could not send your message. Please try again or email ${contactEmail} directly.`,
-        'error'
+        isTimeout
+          ? 'The email service timed out. Please try again.'
+          : 'Network error — could not send your message. Please try again.',
+        'error',
+        mailtoHref
       );
     } finally {
+      clearTimeout(slowTimer);
+      clearTimeout(timeoutTimer);
       if (submitBtn) {
         submitBtn.disabled = false;
         submitBtn.textContent = defaultBtnText;
