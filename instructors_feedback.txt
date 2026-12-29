@@ -1,0 +1,30 @@
+Instructor's Feedback on submitted Assignment: 
+
+Review: Module 20 - AI-Powered Personal Portfolio Website
+
+Reviewed the repo and the live site at https://personal-portfolio-kawsar.netlify.app/. The live page loads with zero console errors and no broken images, and all sections are present. This is a complete single-page portfolio with the bonus items included. The remaining problems are placeholder links and a few loose markup details.
+
+What works
+
+Clean file layout: index.html, css/style.css, js/script.js, assets/ (profile photo, logos, CV PDF) and screenshots/ with seven section screenshots.
+Hero with logo, name, title, portrait, summary and Hire Me / View Projects / Download CV buttons. About, skills with progress bars and category cards, education and experience, projects, and contact sections all follow the brief.
+
+Three project cards with descriptions, tech stacks and GitHub links to the matching module folders in KawsarShajib/Ostad-Batch12-Assignment.
+Contact form posts to Web3Forms with an access key, plus email, phone and social links. js/script.js handles validation and status messages.
+Dark/light theme is saved in localStorage, skill bars animate on scroll, project filter buttons update counts, and nav highlights the active section.
+
+CV PDF exists in assets/ and downloads correctly. README is detailed and honest about open items.
+
+Fix these
+
+index.html L285, L300 and L316: all three project "Live demo" links are href="#", so clicking them just jumps to the top of the page. Either add the deployed URL for each project or remove the Live demo anchor and keep the GitHub link. The README already lists this under open items (L305), so closing it finishes the job.
+
+index.html L375 and L525: the Twitter/X icons in the contact section and footer point to https://twitter.com, the site root. Link the real profile or remove the icon from both places. README L306 lists this too.
+
+index.html L330: <br>Contact at: +8801716192030</br> is invalid markup because br is a void element and </br> does not exist. The phone number also sits inside the line break element. Change it to <br> plus a proper <a href="tel:+8801716192030">+8801716192030</a> on the next line.
+
+Stale template comments are still in the page: index.html L271 says "Sample projects: replace with your own and set the two links" and L332 says "Update placeholder home page URLs with your profile usernames". The content is already real, so remove the comments to avoid confusion.
+
+Testing notes
+Cloned the repo and read index.html, js/script.js, css/style.css and README.md. Loaded the live Netlify site in a browser at 985 px width: sections home, about, skills, education, projects and contact all present, three project cards, no console errors, no broken images, all assets (CSS, JS, profile, logo, CV, screenshots in README) exist. Confirmed the three # live demo links and the two https://twitter.com links on the live DOM.
+
